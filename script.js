@@ -2,47 +2,11 @@
 // 🎓 CHATTER ACADEMY — SHIFT CHECKLIST
 // =====================================================
 
-const sections = [
-    {
-        title: "🌅 Подготовка к смене",
-        tasks: [
-            "Садимся за комп, улыбнулись, приготовились делать бабки 💵.",
-            "10–15 минут до начала смены — подготовка рассылок для будущей смены.",
-            "Начало рабочей смены — оповещение ТимЛида о начале смены в рабочем чате (структура старта смены прописана в закрепе в рабочем чате)."
-        ]
-    },
-
-    {
-        title: "🔥 Работа во время смены",
-        tasks: [
-            "Обработать все непрочитанные и висящие сообщения, просмотреть последние диалоги на наличие неотвеченных сообщений (список ✏️IGNORE) и при наличии таких проработать их.",
-            "Просмотреть последние транзакции на анкете на наличие активных секстингов или отсутствие добивок / послепродажного обслуживания.",
-            "Обработать список ✏️ Active Spenders_OM и прописать своих китов, если такие есть (в первые 2 часа смены).",
-            "Обработать список 🌱 24H_OM, прописать руками всех фанов в списке.",
-            "Запустить рассылку от самого OF (в первые 2 часа смены) и отменить все предыдущие рассылки сменщиков.",
-            "По ходу смены проверять список ✏️IGNORE и прописывать фанов, которым не ответили.",
-            "По ходу смены добавлять активные чаты в список CHATTING NOW «СМЕНА» (при наличии ЛЮБОГО ответа от фана).",
-            "По ходу смены добавлять всех новых фанов в список «NEW FANS» текущего месяца, после чего каждого индивидуально прописывать ручным приветственным сообщением и добивкой (в первые 10 минут после подписки).",
-            "По ходу смены проходиться по онлайн-фанам и онлайн-платникам «Spenders Online».",
-            "По ходу смены соблюдать периодичность рассылок, которую вам задаёт ваш ТимЛид, например — минимум 4 рассылки от OF за 8-часовую смену."
-        ]
-    },
-
-    {
-        title: "🌙 Завершение смены",
-        tasks: [
-            "10 минут до конца смены — подготовка к завершению. Отменяем все рассылки от OF и от «БОТА».",
-            "Конец рабочей смены — оповещение ТимЛида об окончании смены в рабочем чате, отчёт по фанам, отчёт по кассе и запись касс в таблицу."
-        ]
-    }
-];
-
-
 // =====================================================
 // STORAGE
 // =====================================================
 
-const storageKey = "chatter-academy-shift-checklist";
+const storageKey = "chatter-academy-shift-checklist-v2";
 
 let savedState = {};
 
@@ -322,6 +286,8 @@ function renderChecklist() {
 
     let globalIndex = 0;
 
+    let lastGroup = null;
+
 
     sections.forEach(
         (section) => {
@@ -331,6 +297,37 @@ function renderChecklist() {
 
             sectionElement.className =
                 "academy-section";
+
+            if (section.tag) {
+
+                sectionElement.classList.add(
+                    "tag-" + section.tag
+                );
+
+            }
+
+
+            if (
+                section.group &&
+                section.group !== lastGroup
+            ) {
+
+                const groupTitle =
+                    document.createElement("h2");
+
+                groupTitle.className =
+                    "academy-group-title";
+
+                groupTitle.textContent =
+                    section.group;
+
+                checklist.appendChild(
+                    groupTitle
+                );
+
+                lastGroup = section.group;
+
+            }
 
 
             const title =
@@ -346,6 +343,24 @@ function renderChecklist() {
             sectionElement.appendChild(
                 title
             );
+
+
+            if (section.note) {
+
+                const note =
+                    document.createElement("div");
+
+                note.className =
+                    "academy-section-note";
+
+                note.textContent =
+                    section.note;
+
+                sectionElement.appendChild(
+                    note
+                );
+
+            }
 
 
             section.tasks.forEach(

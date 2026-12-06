@@ -626,3 +626,34 @@ body {
         font-size: 13px;
     }
 }
+
+
+/* =====================================================
+   СЕГМЕНТЫ ЧЕК-ЛИСТА
+   ===================================================== */
+
+.academy-group-title {
+    margin: 34px 0 6px 2px;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.academy-section-note {
+    margin: 0 0 10px 2px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.academy-section {
+    border-left: 3px solid transparent;
+    padding-left: 12px;
+}
+
+.academy-section.tag-manual { border-left-color: #f9e2af; }
+.academy-section.tag-priority { border-left-color: #89b4fa; }
+.academy-section.tag-mass { border-left-color: #f38ba8; }
+.academy-section.tag-common { border-left-color: #a6e3a1; }
