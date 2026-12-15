@@ -6,7 +6,13 @@
 // STORAGE
 // =====================================================
 
-const storageKey = "chatter-academy-shift-checklist-v2";
+const pageConfig = window.CHECKLIST_CONFIG || {};
+
+const storageKey =
+    pageConfig.storageKey ||
+    "chatter-academy-shift-checklist-v2";
+
+const doneLabel = pageConfig.doneLabel || "выполнено";
 
 let savedState = {};
 
@@ -141,7 +147,7 @@ function updateProgress() {
     if (progressCount) {
 
         progressCount.textContent =
-            `${completed} / ${totalTasks} выполнено`;
+            `${completed} / ${totalTasks} ${doneLabel}`;
 
     }
 
