@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatter Academy — Shift Checklist</title>
+
+
+<link rel="stylesheet" href="style.css?v=3">
+
+
+</head>
+
+<body>
+
+
+<div class="academy">
+
+    <header class="academy-header">
+
+        <nav class="lang-switch">
+            <a href="./index.html">RU</a>
+            <span class="lang-current">EN</span>
+        </nav>
+
+        <div class="academy-badge">
+            🎓 CHATTER ACADEMY
+        </div>
+
+        <h1>
+            Chatter Shift Checklist
+        </h1>
+
+        <p>
+            Complete all the required tasks of your shift
+        </p>
+
+    </header>
+
+
+    <section class="progress-card">
+
+        <div class="progress-top">
+
+            <div>
+
+                <div class="progress-title">
+                    📊 SHIFT PROGRESS
+                </div>
+
+                <div
+                    class="progress-count"
+                    id="progress-count"
+                >
+                    0 / 0 done
+                </div>
+
+            </div>
+
+
+            <div
+                class="progress-percent"
+                id="progress-percent"
+            >
+                0%
+            </div>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div
+                class="progress-fill"
+                id="progress-fill"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+    <main id="checklist"></main>
+
+
+    <div
+        class="complete-message"
+        id="complete-message"
+    >
+        🎉 Shift fully completed
+    </div>
+
+
+    <button
+        class="reset-button"
+        id="reset-button"
+        type="button"
+    >
+        ↻ Start a new shift
+    </button>
+
+
+    <footer>
+        Chatter Academy
+    </footer>
+
+</div>
+
+
+<script>
+    window.CHECKLIST_CONFIG = {
+        storageKey: "chatter-academy-shift-checklist-en-v1",
+        doneLabel: "done"
+    };
+</script>
+<script src="./checklist-data.en.js?v=3"></script>
+<script src="./script.js?v=3"></script>
+
+
+</body>
+</html>
+
