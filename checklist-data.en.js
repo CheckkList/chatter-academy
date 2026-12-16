@@ -58,10 +58,10 @@ const sections = [
         group: "🔥 During the shift",
         title: "📢 3. Mass DM from OnlyFans",
         tag: "mass",
-        note: "Lists where we send the mass message from OnlyFans itself. DRAFT: list contents to be approved.",
+        note: "Lists where we send the mass message from OnlyFans itself.",
         tasks: [
             "Launch the OnlyFans mass message in the first hour of the shift (and then keep the sending frequency set by the Team Lead) and cancel all previous mass messages from the other chatters.",
-            "Start with Exclude. Exclude: «ACTIVE CHATS СМЕНА», NO MASS, ОСОБОЕ ВНИМАНИЕ (Special attention), CUSTOM, all spend lists, all lists marked with ❌, and also the lists where we have sent or plan to send Priority.",
+            "Start with Exclude. Exclude: «ACTIVE CHATS СМЕНА», NO MASS, ОСОБОЕ ВНИМАНИЕ (Special attention), CUSTOM, all spend lists, all lists marked with ❌, and also the lists where we have sent or plan to send Priority, as well as all the lists that must be written out personally by hand.",
             "In Send To choose only Fans and Following."
         ]
     },
